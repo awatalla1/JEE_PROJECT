@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC "-//Hibernate/Hibernate Configuration DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+  <session-factory>
+    <!-- Driver PostgreSQL -->
+    <property name="connection.driver_class">org.postgresql.Driver</property>
+
+    <!-- URL de connexion PostgreSQL -->
+    <property name="connection.url">jdbc:postgresql://localhost:5432/house_rental</property>
+
+    <!-- Identifiants PostgreSQL -->
+    <property name="connection.username">postgres</property>
+    <property name="connection.password">monmotdepasse</property>
+
+    <property name="hibernate.show_sql">true</property>
+    <property name="hibernate.format_sql">true</property>
+
+    <!-- Dialecte PostgreSQL -->
+    <property name="dialect">org.hibernate.dialect.PostgreSQLDialect</property>
+
+    <!-- Hibernate : update (créera/adaptera les tables automatiquement) -->
+    <property name="hibernate.hbm2ddl.auto">update</property>
+
+
+    <!-- Mapping des entités -->
+    <mapping class="entities.Payment"/>
+    <mapping class="entities.User"/>
+    <mapping class="entities.Agent"/>
+    <mapping class="entities.House"/>
+    <mapping class="entities.HouseOwner"/>
+    <mapping class="entities.HousePhotos"/>
+    <mapping class="entities.Bill"/>
+    <mapping class="entities.Tenants"/>
+  </session-factory>
+</hibernate-configuration>
